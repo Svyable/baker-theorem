@@ -286,11 +286,13 @@ it needs no `D` at all.)
 
 ## 5. Formalization status
 
-### 5a. WRITTEN-ONLY — `Proofs/LambdaAlgebra.lean` (verification pending)
+### 5a. `Proofs/LambdaAlgebra.lean` — run 3 green (exit 0), axiom audit pending
 
 The vanishing-case algebra of Baker — the exact case split the theorem's
-disjunction turns on. **Nothing below counts as proved yet.** First combined
-run (Dec 9, 2026, 12:32 UTC, `checks/run-combined.sh`) TIMED OUT at 3600 s
+disjunction turns on. **Run 3 (below) is green with exit 0 and CI is green;
+the axiom audit is the final step before the LEAN-CHECKED label.** First
+combined run (Dec 9, 2026, 12:32 UTC, `checks/run-combined.sh`) TIMED OUT at
+3600 s
 with zero Lean output (`COMBINED_EXIT:124`) — three concurrent Lean jobs
 (DZ-1 Stepanov, DZ-2 Baker, DZ-3 Tier0) starved the Mathlib import load on a
 1.5-CPU / 6 GB cell. That is a timeout, not an elaboration error: no lemma
@@ -309,6 +311,14 @@ multiplication. Fix: `map_zpow₀`
 (`Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean:148`, needs only
 `[GroupWithZero]` + `[MonoidWithZeroHomClass]`, both of which a field and a
 ring hom satisfy). Fix applied; local re-run launched.
+
+**Run 3 (relaunched Dec 9, 2026, ~15:10 UTC, 5400 s timeout):
+COMBINED_EXIT:0 — GREEN.** Exactly 7 sorry warnings (the spec sorries, as
+designed), no errors, exit 0. The five `LambdaAlgebra` lemmas elaborate.
+**CI on PR #1 is also green** (`verify` run 48332567164, 2m21s: build +
+spec-elaborates + sorry gate). Axiom audit (`#print axioms` on all five
+lemmas, `checks/run-axiom-audit.sh`) running locally as the final
+certification step — the LEAN-CHECKED label awaits it.
 
 | # | Lemma | Content |
 |---|---|---|
