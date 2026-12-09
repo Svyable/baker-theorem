@@ -1,11 +1,10 @@
 /-
 # PROOFS — the vanishing-case algebra of Baker's linear form
 
-**Status:** Run 3 GREEN (exit 0, 7 spec-sorry warnings only, no errors —
-`checks/Combined.log`, `COMBINED_EXIT:0`); CI green on PR #1 (`verify` run
-48332567164). Axiom audit (`#print axioms` on all five lemmas) running —
-the LEAN-CHECKED label awaits it. These are the exact case-split lemmas
-Baker's disjunction turns on:
+**Status:** LEAN-CHECKED — five lemmas, exit 0, 0 sorry, standard axioms
+only (local run 3 `COMBINED_EXIT:0` + axiom audit `AXIOMS_EXIT:0`, all five
+depend only on `[propext, Classical.choice, Quot.sound]`; CI green on PR #1).
+These are the exact case-split lemmas Baker's disjunction turns on:
 on: `Λ = 0` implies `∏ αᵢ^{bᵢ} = 1`, and `∏ αᵢ^{bᵢ} = 1` implies
 `Λ ∈ 2πiℤ` — so vanishing of the form is *strictly stronger* than the product
 being 1 (the `2πi·k` correction is real branch bookkeeping, not a formality).

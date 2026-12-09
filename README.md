@@ -11,7 +11,7 @@ and Baker V3-explicit is the only route to Erdős #850 nonexistence.
 |---|---|
 | Height-API inventory + decision | Done — `BAKER.md` §1–2 |
 | Baker spec (`BakerTheorem/BakerSpec.lean`) | Exact statement, sorry-marked (7 sorries by design) |
-| Vanishing-case algebra (`BakerTheorem/LambdaAlgebra.lean`) | Run 3 green locally (exit 0, 7 spec-sorry warnings only) + CI green on PR #1; axiom audit pending |
+| Vanishing-case algebra (`BakerTheorem/LambdaAlgebra.lean`) | LEAN-CHECKED: 5 lemmas, exit 0, 0 sorry, standard axioms only; CI green on PR #1 |
 | Full Baker proof | Multi-stage programme (auxiliary function, zero estimate, extrapolation, S-unit assembly) — specs first, per T5 discipline |
 
 **Height-API decision (the blocker T5 named):** the statement uses Mathlib's

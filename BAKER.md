@@ -286,11 +286,11 @@ it needs no `D` at all.)
 
 ## 5. Formalization status
 
-### 5a. `Proofs/LambdaAlgebra.lean` — run 3 green (exit 0), axiom audit pending
+### 5a. `Proofs/LambdaAlgebra.lean` — LEAN-CHECKED
 
 The vanishing-case algebra of Baker — the exact case split the theorem's
-disjunction turns on. **Run 3 (below) is green with exit 0 and CI is green;
-the axiom audit is the final step before the LEAN-CHECKED label.** First
+disjunction turns on. **LEAN-CHECKED: run 3 green (exit 0), axiom audit clean
+(standard axioms only), CI green on PR #1.** First
 combined run (Dec 9, 2026, 12:32 UTC, `checks/run-combined.sh`) TIMED OUT at
 3600 s
 with zero Lean output (`COMBINED_EXIT:124`) — three concurrent Lean jobs
@@ -319,6 +319,15 @@ designed), no errors, exit 0. The five `LambdaAlgebra` lemmas elaborate.
 spec-elaborates + sorry gate). Axiom audit (`#print axioms` on all five
 lemmas, `checks/run-axiom-audit.sh`) running locally as the final
 certification step — the LEAN-CHECKED label awaits it.
+
+**Axiom audit (Dec 9, 2026, ~16:00 UTC): AXIOMS_EXIT:0 — CLEAN.** All five
+lemmas depend only on `[propext, Classical.choice, Quot.sound]` (standard
+axioms, no `sorryAx`): `linearForm_exp`, `linearForm_eq_zero_imp_prod_eq_one`,
+`prod_eq_one_imp_linearForm_mem`, `log_eq_zero_of_ne_zero`,
+`linearForm_single_eq_zero_iff` (`checks/AxiomAudit.log`). The five
+vanishing-case lemmas are LEAN-CHECKED: exit 0, 0 sorry, standard axioms
+only. The 7 sorry warnings in the audit log are the spec sorries (the audit
+file is built from the combined file, which includes the spec).
 
 | # | Lemma | Content |
 |---|---|---|
