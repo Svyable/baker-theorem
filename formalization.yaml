@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Baker's theorem on linear forms in logarithms (Matveev form)"
+  description: >-
+    Lean 4 formalization of Baker's theorem (Matveev explicit form, qualitative-constant
+    version): for algebraic numbers αᵢ in a number field K of degree D, with absolute
+    logarithmic heights ≤ Aᵢ, and integers bᵢ bounded by B ≥ 2, either the linear form
+    Λ = Σ bᵢ log αᵢ vanishes or log ‖Λ‖ > −C(n,D)·∏Aᵢ·log B with C uniform in (n, D).
+    Status Dec 9, 2026 (DZ-2): exact spec (sorry) + vanishing-case algebra proved
+    (exp Λ = σ(∏αᵢ^{bᵢ}); Λ = 0 → product = 1; product = 1 → Λ ∈ 2πiℤ; n=1 case
+    Λ = 0 ↔ α = 1). The full proof (auxiliary function, zero estimate, extrapolation,
+    S-unit assembly) is a multi-stage programme; see BAKER.md. This is a library /
+    research scaffold, not a submission: the spec sorries are by design.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J86", "11J81"]
+
+sources:
+  - title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II"
+    authors: ["E. M. Matveev"]
+    id: "10.1070/IM2000v064n06ABEH000303"
+    type: "article"
+    location: "Izvestiya: Mathematics 64 (2000), 1217–1269"
+    relationship: "formalizes"
+    note: "Theorem 2 (explicit Matveev bound). The exact published constant is NOT yet pinned in Lean (exponent ambiguity between secondary sources); the spec uses an existential uniform constant. See BAKER.md §4."
+    author_endorsement: "n/a"
+  - title: "Estimates for linear forms in logarithms"
+    authors: ["Yann Bugeaud"]
+    type: "web page"
+    location: "https://stats.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf"
+    relationship: "background"
+    note: "Theorem A (Matveev, corollary of Thm 2) — source for the explicit-constant form."
+    author_endorsement: "n/a"
+  - title: "Linear forms in logarithms I: complex and p-adic"
+    authors: ["Jan-Hendrik Evertse"]
+    type: "web page"
+    location: "https://pub.math.leidenuniv.nl/~evertse/linearforms.pdf"
+    relationship: "background"
+    note: "Theorem 1 (Matveev) — second source for the explicit-constant form."
+    author_endorsement: "n/a"
+
+formalization:
+  sorry_count: 7
+  sorry_in_definitions: 0

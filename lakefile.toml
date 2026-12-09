@@ -1,0 +1,32 @@
+# BakerTheorem — Lean 4 formalization of Baker's theorem on linear forms in logarithms
+#
+# Definition Zero attack DZ-2 (Dec 9, 2026). Spec + vanishing-case algebra;
+# the full proof is a multi-stage programme (see BAKER.md).
+#
+# Toolchain: leanprover/lean4:v4.35.0-rc2 (see lean-toolchain).
+# Mathlib is pinned to the exact commit rev 065356127b1dc0016f66b7283ce0ce2c4055aa55,
+# NOT to the v4.35.0-rc2 tag: the tag moves, the commit does not.
+#
+# lake-manifest.json: a copy of ~/workspace/erdos-cook/erdos-517/lake-manifest.json,
+# which pins the same Mathlib rev under the same toolchain (same documented copy
+# as the 985/820/explicit-formula-core manifests). Its "name" field was corrected
+# from "Erdos517" to "BakerTheorem" (the only change). Do NOT run `lake update` on
+# the DZ cell: the git wrapper refuses Lake materialization. If the manifest ever
+# needs regenerating, do it where Lake works, or copy again from a sibling with
+# the same requirements and re-verify the Mathlib rev by diff.
+
+name = "BakerTheorem"
+version = "0.1.0"
+defaultTargets = ["BakerTheorem"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "BakerTheorem"
