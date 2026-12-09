@@ -38,7 +38,10 @@ theorem linearForm_exp {K : Type*} [Field K] [NumberField K] {n : ℕ}
   rw [Complex.exp_sum, map_prod]
   apply Finset.prod_congr rfl
   intro i _
-  rw [Complex.exp_int_mul, Complex.exp_log (hσi i), map_zpow]
+  -- NOTE: `map_zpow₀` (GroupWithZero), NOT `map_zpow`: the latter needs
+  -- `[Group K]`, and a field is not a group under multiplication. `map_zpow`
+  -- fails here with "pattern not found" (run 2, COMBINED_EXIT:1).
+  rw [Complex.exp_int_mul, Complex.exp_log (hσi i), map_zpow₀]
 
 /-- L2: if the linear form vanishes, the product is 1. -/
 theorem linearForm_eq_zero_imp_prod_eq_one {K : Type*} [Field K] [NumberField K] {n : ℕ}

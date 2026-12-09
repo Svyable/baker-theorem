@@ -299,6 +299,17 @@ free cell, 5400 s timeout); CI on the repo PR adjudicates. If any lemma fails
 elaboration, this section will be corrected with the failure trace (ulam.ai
 discipline — a failed attempt returns a replayable trace, not a claim).
 
+**Run 2 (relaunched Dec 9, 2026, ~14:07 UTC, direct, 5400 s timeout):
+COMBINED_EXIT:1 — first real elaboration result.** 7 sorry warnings (the
+spec sorries, as designed) plus one error, in `linearForm_exp`
+(`Combined.lean:187`): `rw [map_zpow]` failed — "did not find an occurrence
+of the pattern `?f (?g ^ ?n)`" in goal `σ (α i) ^ b i = σ (α i ^ b i)`.
+Root cause: `map_zpow` needs `[Group K]`; a field is not a group under
+multiplication. Fix: `map_zpow₀`
+(`Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean:148`, needs only
+`[GroupWithZero]` + `[MonoidWithZeroHomClass]`, both of which a field and a
+ring hom satisfy). Fix applied; local re-run launched.
+
 | # | Lemma | Content |
 |---|---|---|
 | L1 | `linearForm_exp` | `exp (linearForm σ α b) = σ (∏ i, (α i)^(b i))` — via `Complex.exp_sum`, `Complex.exp_int_mul`, `Complex.exp_log`. |
